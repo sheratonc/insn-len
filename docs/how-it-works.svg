@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="526" viewBox="0 0 1200 526" role="img" aria-labelledby="t d">
+  <title id="t">The anatomy of an x86 instruction</title>
+  <desc id="d">An instruction is legacy prefixes, REX or a VEX/EVEX/XOP prefix, one to three opcode bytes, ModRM, SIB, a displacement and an immediate. decode() reads them left to right and lets the opcode map and ModRM decide which parts follow.</desc>
+  <style>
+    text { font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Code', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace; }
+    .fade { opacity: 0; animation: fade 0.6s ease-out forwards; }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes sweep { 0% { transform: translateX(0px); opacity: 0; } 8% { opacity: 1; } 70% { transform: translateX(918px); opacity: 1; } 80%, 100% { transform: translateX(918px); opacity: 0; } }
+    .sweep { animation: sweep 6s ease-in-out 1.2s infinite; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .fade { animation: none; opacity: 1; } .sweep { display: none; } }
+  </style>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1c2128"/></pattern>
+    <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#79c0ff"/><stop offset="0.6" stop-color="#79c0ff" stop-opacity="0.35"/><stop offset="1" stop-color="#79c0ff" stop-opacity="0"/></linearGradient>
+    <clipPath id="card"><rect width="1200" height="526" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="526" fill="#0d1117"/>
+    <rect width="1200" height="526" fill="url(#dots)"/>
+    <rect width="1200" height="3" fill="url(#edge)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="524.5" rx="15.5" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <text x="40" y="48" font-size="13" letter-spacing="2" fill="#79c0ff">HOW insn::decode READS AN INSTRUCTION</text>
+  <text x="40" y="76" font-size="13" fill="#8b949e" xml:space="preserve">Left to right, one table lookup per decision, and every byte bounds-checked against avail and 15.</text>
+  <text x="40" y="96" font-size="13" fill="#8b949e" xml:space="preserve">lock cmpxchg [rsp+0x110], rcx  =  F0 48 0F B1 8C 24 10 01 00 00  (10 bytes):</text>
+  <rect class="sweep" x="40" y="236" width="14" height="3" rx="1.5" fill="#79c0ff"/>
+  <g class="fade" style="animation-delay: 0.30s"><rect x="40" y="150" width="112" height="56" rx="6" fill="#161b22" stroke="#d2a8ff" stroke-opacity="0.9" /><text x="96.0" y="184" font-size="15" fill="#d2a8ff" text-anchor="middle" xml:space="preserve">F0</text><text x="96.0" y="138" font-size="12" fill="#d2a8ff" text-anchor="middle">legacy prefixes</text><text x="96.0" y="226" font-size="11" fill="#6e7681" text-anchor="middle">0-14 bytes</text></g>
+  <g class="fade" style="animation-delay: 0.55s"><rect x="162" y="150" width="112" height="56" rx="6" fill="#161b22" stroke="#79c0ff" stroke-opacity="0.9" /><text x="218.0" y="184" font-size="15" fill="#79c0ff" text-anchor="middle" xml:space="preserve">48</text><text x="218.0" y="138" font-size="12" fill="#79c0ff" text-anchor="middle">REX</text><text x="218.0" y="226" font-size="11" fill="#6e7681" text-anchor="middle">0-1 bytes</text></g>
+  <g class="fade" style="animation-delay: 0.80s"><rect x="284" y="150" width="112" height="56" rx="6" fill="#161b22" stroke="#e6edf3" stroke-opacity="0.9" /><text x="340.0" y="184" font-size="15" fill="#e6edf3" text-anchor="middle" xml:space="preserve">0F B1</text><text x="340.0" y="138" font-size="12" fill="#e6edf3" text-anchor="middle">opcode</text><text x="340.0" y="226" font-size="11" fill="#6e7681" text-anchor="middle">1-3 bytes</text></g>
+  <g class="fade" style="animation-delay: 1.05s"><rect x="406" y="150" width="112" height="56" rx="6" fill="#161b22" stroke="#56d4dd" stroke-opacity="0.9" /><text x="462.0" y="184" font-size="15" fill="#56d4dd" text-anchor="middle" xml:space="preserve">8C</text><text x="462.0" y="138" font-size="12" fill="#56d4dd" text-anchor="middle">ModRM</text><text x="462.0" y="226" font-size="11" fill="#6e7681" text-anchor="middle">0-1 bytes</text></g>
+  <g class="fade" style="animation-delay: 1.30s"><rect x="528" y="150" width="112" height="56" rx="6" fill="#161b22" stroke="#56d4dd" stroke-opacity="0.9" /><text x="584.0" y="184" font-size="15" fill="#56d4dd" text-anchor="middle" xml:space="preserve">24</text><text x="584.0" y="138" font-size="12" fill="#56d4dd" text-anchor="middle">SIB</text><text x="584.0" y="226" font-size="11" fill="#6e7681" text-anchor="middle">0-1 bytes</text></g>
+  <g class="fade" style="animation-delay: 1.55s"><rect x="650" y="150" width="162" height="56" rx="6" fill="#161b22" stroke="#e3b341" stroke-opacity="0.9" /><text x="731.0" y="184" font-size="15" fill="#e3b341" text-anchor="middle" xml:space="preserve">10 01 00 00</text><text x="731.0" y="138" font-size="12" fill="#e3b341" text-anchor="middle">displacement</text><text x="731.0" y="226" font-size="11" fill="#6e7681" text-anchor="middle">0,1,2,4,8 bytes</text></g>
+  <g class="fade" style="animation-delay: 1.80s"><rect x="822" y="150" width="150" height="56" rx="6" fill="#161b22" stroke="#7ee787" stroke-opacity="0.35"  stroke-dasharray="4 4"/><text x="897.0" y="184" font-size="15" fill="#6e7681" text-anchor="middle" xml:space="preserve">none</text><text x="897.0" y="138" font-size="12" fill="#7ee787" text-anchor="middle">immediate</text><text x="897.0" y="226" font-size="11" fill="#6e7681" text-anchor="middle">0,1,2,3,4,6,8 bytes</text></g>
+  <text x="40" y="266" font-size="13" fill="#8b949e" xml:space="preserve">vaddps zmm0, zmm0, [rip+0x100]  =  62 F1 7C 48 58 05 00 01 00 00, with EVEX in place of the prefixes and REX:</text>
+  <g class="fade" style="animation-delay: 2.20s"><rect x="40" y="300" width="162" height="56" rx="6" fill="#161b22" stroke="#79c0ff" stroke-opacity="0.9"/><text x="121.0" y="334" font-size="15" fill="#79c0ff" text-anchor="middle" xml:space="preserve">62 F1 7C 48</text><text x="121.0" y="288" font-size="12" fill="#79c0ff" text-anchor="middle">EVEX</text></g>
+  <g class="fade" style="animation-delay: 2.45s"><rect x="212" y="300" width="112" height="56" rx="6" fill="#161b22" stroke="#e6edf3" stroke-opacity="0.9"/><text x="268.0" y="334" font-size="15" fill="#e6edf3" text-anchor="middle" xml:space="preserve">58</text><text x="268.0" y="288" font-size="12" fill="#e6edf3" text-anchor="middle">opcode</text></g>
+  <g class="fade" style="animation-delay: 2.70s"><rect x="334" y="300" width="112" height="56" rx="6" fill="#161b22" stroke="#56d4dd" stroke-opacity="0.9"/><text x="390.0" y="334" font-size="15" fill="#56d4dd" text-anchor="middle" xml:space="preserve">05</text><text x="390.0" y="288" font-size="12" fill="#56d4dd" text-anchor="middle">ModRM</text></g>
+  <g class="fade" style="animation-delay: 2.95s"><rect x="456" y="300" width="162" height="56" rx="6" fill="#161b22" stroke="#e3b341" stroke-opacity="0.9"/><text x="537.0" y="334" font-size="15" fill="#e3b341" text-anchor="middle" xml:space="preserve">00 01 00 00</text><text x="537.0" y="288" font-size="12" fill="#e3b341" text-anchor="middle">disp32</text></g>
+  <g class="fade" style="animation-delay: 2.60s"><circle cx="46" cy="398" r="4" fill="#d2a8ff"/><text x="60" y="402" font-size="12.5" fill="#8b949e" xml:space="preserve">66 67 F0 F2 F3 and segment overrides, in any order. A REX counts only right before the opcode.</text></g>
+  <g class="fade" style="animation-delay: 2.80s"><circle cx="46" cy="420" r="4" fill="#79c0ff"/><text x="60" y="424" font-size="12.5" fill="#8b949e" xml:space="preserve">C5 / C4 / 62 / 8F start VEX, EVEX or XOP, which carry REX, the map and the operand-size bits.</text></g>
+  <g class="fade" style="animation-delay: 3.00s"><circle cx="46" cy="442" r="4" fill="#e6edf3"/><text x="60" y="446" font-size="12.5" fill="#8b949e" xml:space="preserve">0F, 0F 38 and 0F 3A escape to the other maps. Each map&#x27;s table says: ModRM or not, which immediate.</text></g>
+  <g class="fade" style="animation-delay: 3.20s"><circle cx="46" cy="464" r="4" fill="#56d4dd"/><text x="60" y="468" font-size="12.5" fill="#8b949e" xml:space="preserve">mod and rm decide SIB and the displacement: rm=100 means SIB, mod=00 rm=101 means [rip+disp32].</text></g>
+  <g class="fade" style="animation-delay: 3.40s"><circle cx="46" cy="486" r="4" fill="#e3b341"/><text x="60" y="490" font-size="12.5" fill="#8b949e" xml:space="preserve">66, 67 and REX.W resize immediates and moffs; near branches keep rel32 in 64-bit mode.</text></g>
+  <g class="fade" style="animation-delay: 3.20s"><text x="658" y="294" font-size="12.5" xml:space="preserve"><tspan fill="#c9d1d9">r.length  </tspan><tspan fill="#79c0ff">10      </tspan><tspan fill="#6e7681"></tspan></text></g>
+  <g class="fade" style="animation-delay: 3.35s"><text x="658" y="310" font-size="12.5" xml:space="preserve"><tspan fill="#c9d1d9">r.vex     </tspan><tspan fill="#79c0ff">{0, 4}  </tspan><tspan fill="#6e7681">evex</tspan></text></g>
+  <g class="fade" style="animation-delay: 3.50s"><text x="658" y="326" font-size="12.5" xml:space="preserve"><tspan fill="#c9d1d9">r.opcode  </tspan><tspan fill="#79c0ff">{4, 1}  </tspan><tspan fill="#6e7681">map 1, opcode_byte 0x58</tspan></text></g>
+  <g class="fade" style="animation-delay: 3.65s"><text x="658" y="342" font-size="12.5" xml:space="preserve"><tspan fill="#c9d1d9">r.modrm   </tspan><tspan fill="#79c0ff">{5, 1}  </tspan><tspan fill="#6e7681"></tspan></text></g>
+  <g class="fade" style="animation-delay: 3.80s"><text x="658" y="358" font-size="12.5" xml:space="preserve"><tspan fill="#c9d1d9">r.disp    </tspan><tspan fill="#79c0ff">{6, 4}  </tspan><tspan fill="#6e7681">rip_relative()</tspan></text></g>
+</svg>

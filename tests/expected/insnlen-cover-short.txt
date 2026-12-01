@@ -1,0 +1,3 @@
+0000000000000000  48  89  5C  24  08   5
+0000000000000005  48                  --  truncated
+cover 14: stopped after 5 bytes: truncated
